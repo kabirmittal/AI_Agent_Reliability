@@ -1,0 +1,13 @@
+services:
+  auditor:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - auditor-data:/data
+    environment:
+      AUDITOR_DB: /data/agent_auditor.db
+    restart: unless-stopped
+
+volumes:
+  auditor-data:
